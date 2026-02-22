@@ -1,0 +1,43 @@
+{
+  "id": "TC_SAUCE_001",
+  "title": "Verify user can login to SauceDemo",
+  "application": "saucedemo",
+  "baseUrl": "https://www.saucedemo.com/",
+  "testType": "positive",
+  "preconditions": [],
+  "testData": {
+    "username": "standard_user",
+    "password": "secret_sauce"
+  },
+  "steps": [
+    {
+      "stepNumber": 1,
+      "action": "navigate",
+      "description": "Open SauceDemo login page"
+    },
+    {
+      "stepNumber": 2,
+      "action": "input",
+      "target": "Username field",
+      "valueFrom": "testData.username"
+    },
+    {
+      "stepNumber": 3,
+      "action": "input",
+      "target": "Password field",
+      "valueFrom": "testData.password"
+    },
+    {
+      "stepNumber": 4,
+      "action": "click",
+      "target": "Login button"
+    }
+  ],
+  "expectedResult": {
+    "type": "pageNavigation",
+    "description": "User should be redirected to inventory page after successful login",
+    "successIndicator": {
+      "urlContains": "inventory"
+    }
+  }
+}
