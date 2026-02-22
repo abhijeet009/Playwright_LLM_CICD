@@ -38,6 +38,8 @@ export async function generateAllTests() {
 
   const files = fs.readdirSync(testcaseDir).filter(f => f.endsWith('.json'));
   
+
+  
   for (const file of files) {
     const testcasePath = path.join(testcaseDir, file);
     const testCode = await generateTestFromCase(testcasePath);
